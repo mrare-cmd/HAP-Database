@@ -989,7 +989,9 @@
     .ml-ic { font-size: 11px; opacity: .75; }
     #dashMap { height: 270px; background: var(--row-alt); }
 
-    .kpis { display: flex; flex-wrap: wrap; gap: 1px; background: var(--rule); }
+    /* Snapshot: eight tiles in two even rows of four (two columns on narrow screens) */
+    .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--rule); }
+    @media (max-width: 700px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .kpi { flex: 1 1 140px; background: var(--white); padding: 12px 14px; border-top: 3px solid transparent; }
     /* the two rent benchmarks share an accent so they are not mistaken for
        the coverage percentage, which measures something entirely different */
