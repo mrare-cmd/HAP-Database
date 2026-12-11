@@ -1009,6 +1009,8 @@
       letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.2; margin-top: 2px;
     }
     .kpi .k-s { font-size: 10px; font-weight: 600; color: var(--text-light); margin-top: 1px; }
+    .kpi .k-v.k-txt { font-size: 18px; letter-spacing: -.01em; line-height: 1.25; }
+    .kpi .k-s.k-clip { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .k-warn { color: #c9721f !important; }
     .k-bad  { color: #c0392b !important; }
     .k-good { color: #1c7a3f !important; }
@@ -3903,6 +3905,13 @@ function openDashboard(ri){
       <div class="kpi kpi-rent"><div class="k-l">Contract Rent vs FMR</div><div class="k-v">${avgRatio===null?"\u2014":(avgRatio*100).toFixed(2)+"%"}</div><div class="k-s">HUD published${ratios.length>1?" \u00B7 avg of "+ratios.length:""}</div></div>
       <div class="kpi"><div class="k-l">Next HAP Expiration</div><div class="k-v ${expCls}">${soonI===null?"\u2014":dTxt(g("HAP Expiration Date",soonI))}</div><div class="k-s">${soon===null?"\u00A0":(soon<0?Math.abs(soon)+" months ago":soon+" months out")}</div></div>
       <div class="kpi"><div class="k-l">Latest REAC</div><div class="k-v ${reacCls}">${dTxt(reac)}</div><div class="k-s">${dTxt(g("Last REAC Date 1"))}</div></div>
+      ${(()=>{
+        /* HUD's owner company type (Profit Motivated, Non-Profit, Limited Dividend) */
+        const types=[...new Set(rows.map(i=>(''+(g("owner_company_type",i)||"")).trim()).filter(Boolean))];
+        const who=(''+(g("owner_organization_name")||g("owner_individual_full_name")||"")).trim();
+        return `<div class="kpi"><div class="k-l">Owner Type</div>
+          <div class="k-v k-txt">${types.length?dEsc(types.join(" / ")):"\u2014"}</div>
+          <div class="k-s k-clip" title="${dEsc(who)}">${who?dEsc(who):"owner company type (HUD)"}</div></div>`;})()}
     </div>`;
 
   /* contract terms table */
